@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Aroma Café</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Aroma Café</h1>
+            <h3>Un buen café, un buen momento.</h3>
+        </header>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="menu.html">Menú</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="about.html">About Me</a>
+            <a href="contacto.html" class="activo1">Contacto</a>
+        </nav>
+        <section class="tarjeta1">
+            <h2>Contáctanos</h2>
+            <p>
+                ¿Tienes alguna pregunta o comentario? Completa el siguiente formulario.
+                Nos gustaría conocer tu opinión.
+            </p>
+            <form id="formularioContacto">
+                <label for="nombre">Nombre completo:</label>
+                <input type="text" id="nombre" name="nombre"
+                       placeholder="Escribe tu nombre" required>
+
+                <label for="correo">Correo electrónico:</label>
+                <input type="email" id="correo" name="correo"
+                       placeholder="ejemplo@ucenm.net" required>
+
+                <label for="mensaje">Mensaje o comentario:</label>
+                <textarea id="mensaje" name="mensaje"
+                          placeholder="Escribe tu mensaje"
+                          rows="5" required></textarea>
+
+                <button type="submit">Enviar mensaje</button>
+            </form>
+        </section>
+        <footer>
+            <p>Aroma Café - Todos los derechos reservados 2026 // Tercer Trimestre, UCENM SRC</p>
+        </footer>
+    </main>
+    <script>
+        document.getElementById("formularioContacto").addEventListener("submit", function(event) {
+            event.preventDefault();
+            var correo = document.getElementById("correo").value;
+            if (correo.endsWith("@ucenm.net")) {
+                alert("¡Mensaje enviado correctamente! Gracias por contactarnos.");
+                document.getElementById("formularioContacto").reset();
+            } else {
+                alert("Correo no válido. Debes utilizar un correo con dominio @ucenm.net.");
+            }
+        });
+    </script>
+</body>
+</html>
